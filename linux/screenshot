@@ -1,0 +1,4 @@
+#!/bin/sh
+# Lightshot-style screenshot overlay. Bind it to Print.
+# Needs: quickshell, wl-clipboard, libnotify. --no-duplicate: a second Print while it is open does nothing.
+exec qs --no-duplicate -p "$(dirname "$(readlink -f "$0")")/shell.qml" "$@"

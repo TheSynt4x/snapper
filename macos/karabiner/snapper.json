@@ -1,0 +1,22 @@
+{
+    "title": "Snapper: Right Option as Print Screen",
+    "rules": [
+        {
+            "description": "Right Option alone = Snapper screenshot (Cmd+Shift+2); Ctrl+Right Option = Snapper record toggle (Ctrl+Cmd+Shift+2)",
+            "manipulators": [
+                {
+                    "type": "basic",
+                    "from": { "key_code": "right_option", "modifiers": { "mandatory": ["control"], "optional": ["caps_lock"] } },
+                    "to": [{ "key_code": "right_option", "modifiers": ["control"] }],
+                    "to_if_alone": [{ "key_code": "2", "modifiers": ["control", "command", "shift"] }]
+                },
+                {
+                    "type": "basic",
+                    "from": { "key_code": "right_option", "modifiers": { "optional": ["any"] } },
+                    "to": [{ "key_code": "right_option" }],
+                    "to_if_alone": [{ "key_code": "2", "modifiers": ["command", "shift"] }]
+                }
+            ]
+        }
+    ]
+}

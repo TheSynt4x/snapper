@@ -1,0 +1,6 @@
+#!/bin/sh
+# Region / whole-screen recorder. Bind it to Ctrl+Print; a second press while it runs stops it.
+# Needs: quickshell, wf-recorder, wl-clipboard, libnotify, ffmpeg, xdg-utils.
+qml="$(dirname "$(readlink -f "$0")")/record.qml"
+qs ipc -p "$qml" call recorder stop 2>/dev/null && exit 0
+exec qs --no-duplicate -p "$qml"
